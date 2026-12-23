@@ -229,6 +229,11 @@ svg{display:block}
 .bilde figcaption{text-align:center;font-style:italic;font-size:.9em;line-height:1.45;color:var(--ink-muted);margin:1em auto 0;max-width:34em;text-wrap:balance}
 .bilde__mangler{display:grid;place-items:center;min-height:220px;padding:20px;text-align:center;font-style:italic;color:var(--ink-muted);overflow-wrap:anywhere}
 
+.dikt{margin:2.6em auto;max-width:30em;text-align:center}
+.dikt__orn{display:block;width:120px;height:22px;margin:0 auto;color:var(--gold-antique)}
+.dikt__tittel{margin:1em 0 1.1em;font:600 clamp(24px,2.6vw,30px)/1.25 var(--tittel);color:var(--crimson-accent)}
+.dikt__vers{margin:0 0 1.15em;font:italic 400 clamp(18px,1.9vw,21px)/1.6 var(--brod);color:var(--ink-warm);break-inside:avoid}
+.dikt__forfatter{margin:.4em 0 1.1em;font:500 11px/1.4 var(--kapiteler);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)}
 .sitat{margin:2.5em auto;padding:1.35em .4em 1.4em;border-block:1px solid var(--gold-antique);text-align:center}
 .sitat p{font:italic 500 clamp(27px,3vw,36px)/1.28 var(--tittel);color:var(--crimson-accent);text-wrap:balance}
 .sitat footer{margin-top:.9em;font:500 11px/1.4 var(--kapiteler);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)}
@@ -1120,6 +1125,70 @@ Ein løyen (kanskje litt utypisk Leif) va jo når han fekk nok av maset te ei vi
       ` },
       { sitat: "Han hadde jo generelt sinnsyk tolmodighet med hu og folk.", kilde: "Alexander Flotve" }
     ]
+    },
+
+  {
+    nummer: "XXI.",
+    tittel: "Fyringsvakt på Jelsa",
+    fortaltAv: "Bjørnar, bonussvigersønn",
+    fortaltAvKort: "Bjørnar",
+    side: "49",
+    innhold: [
+      { tekst: `
+Jeg er heldig som fikk bli kjent med han og ha han som «bestefar» for Filip og Sofia.
+
+Et av de beste minnene er når jeg og Leif hadde fyringsvakt ved hullet som vi hadde gravd til lammelår. Sol, sommer og sjø på Jelsa, med hver vår pils i hånden i hver vår stol på plenen. Vi var fritatt for alle andre oppgaver. Vi skulle bare passe lammelåret.
+
+Og så en sangtekst jeg har skrevet. Jeg drømte at jeg skrev og sang refrenget sammen med han, og så våknet jeg og skrev hele teksten den natten.
+      ` },
+      { dikt: `
+Om morgenen var du herlig.
+Om kvelden, full kontroll.
+Natten delte du med dronningen.
+Alle veit hvem du er.
+De kaller deg for kompis.
+For det er det du er.
+
+Farvell, adjø, gamle venn.
+Det var alt for denne gang.
+Takk for nå.
+Bare vent så skal du se,
+at vi møtes snart igjen.
+
+Kjært barn har mange navn.
+Bestefar og Pappa,
+svigers eller bror.
+Kompis eller sønn.
+Vi roper, uten svar,
+men en gang hører du igjen.
+
+Farvell, adjø, gamle venn.
+Det var alt for denne gang.
+Takk for nå.
+Bare vent så skal du se,
+at vi møtes snart igjen.
+
+Når dine sanger spilles,
+danser skyggene på torget.
+Din stemme gjør de fjåge,
+på Vågen i Stavanger.
+Tikk takk, klokka slår.
+Men du … du e
+ikkje lenger med.
+
+Farvell, adjø, gamle venn.
+Det var alt for denne gang.
+Takk for nå.
+Bare vent så skal du se,
+at vi møtes snart igjen.
+
+Farvell, adjø, gamle venn.
+Det var alt for denne gang.
+Takk for nå.
+Bare vent så skal du se,
+at vi møtes snart igjen.
+        `, tittel: "Tikk takk, klokka slår", forfatter: "Tekst: Bjørnar" }
+    ]
   }
 
 ];
@@ -1314,6 +1383,11 @@ const INNEBYGDE_QR = {
           <a class="sang__lenke" href="${esc(b.lenke)}" target="_blank" rel="noopener">${esc(C.hoerSangen)} ${ikon("h")}</a>
           <p class="sang__skann">${esc(C.skannKoden)}</p></div>
         </aside>`;
+      if (b.dikt) return `
+        <div class="dikt ton">${orn("o-skille", "dikt__orn")}
+          ${b.tittel ? `<p class="dikt__tittel">${rik(b.tittel)}</p>` : ""}
+          ${b.dikt.trim().split(/\n\s*\n/).map(v => `<p class="dikt__vers">${v.trim().split("\n").map(l => rik(l.trim())).join("<br>")}</p>`).join("")}
+          ${b.forfatter ? `<p class="dikt__forfatter">${esc(b.forfatter)}</p>` : ""}${orn("o-skille", "dikt__orn")}</div>`;
       if (b.sitat) return `
         <blockquote class="sitat ton"><p>«${rik(b.sitat)}»</p>${b.kilde ? `<footer>${esc(b.kilde)}</footer>` : ""}</blockquote>`;
       return "";
