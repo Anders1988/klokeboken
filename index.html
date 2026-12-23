@@ -187,11 +187,11 @@ svg{display:block}
 .innhold__merke::before,.innhold__merke::after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
 .innhold__tittel{text-align:center;color:var(--crimson-accent);font:600 clamp(46px,7vw,72px)/1.05 var(--tittel);margin:.12em 0 clamp(22px,4svh,44px)}
 .rad{border-bottom:1px solid color-mix(in srgb,var(--gold-antique) 60%,transparent)}
-.rad a{display:grid;grid-template-columns:3.1em 1fr auto;align-items:baseline;padding:clamp(13px,1.75svh,24px) 0 clamp(12px,1.6svh,22px)}
+.rad a{display:grid;grid-template-columns:4.1em 1fr auto;column-gap:.5em;align-items:baseline;padding:clamp(13px,1.75svh,24px) 0 clamp(12px,1.6svh,22px)}
 .rad__nr,.rad__side{color:var(--crimson-accent);font:500 clamp(22px,2.4vw,27px)/1.2 var(--tittel)}
 .rad__side{font-variant-numeric:oldstyle-nums;padding-left:.8em}
-@media screen{.rad__side,.kapittel__fot>span{visibility:hidden}.rad__side{display:none}.rad a{grid-template-columns:3.1em 1fr}}
-@media screen and (max-width:560px){.rad a{grid-template-columns:2.35em 1fr}}
+@media screen{.rad__side,.kapittel__fot>span{visibility:hidden}.rad__side{display:none}.rad a{grid-template-columns:4.1em 1fr}}
+@media screen and (max-width:560px){.rad a{grid-template-columns:3.4em 1fr;column-gap:.35em}}
 .rad__tittel{display:block;font:500 clamp(23px,2.6vw,29px)/1.18 var(--tittel);transition:color .5s var(--rolig),transform .5s var(--rolig)}
 .rad__av{display:block;font-style:italic;font-size:clamp(17px,1.5vw,19px);line-height:1.35;color:var(--ink-muted);margin-top:.2em}
 .rad a:hover .rad__tittel,.rad a:focus-visible .rad__tittel{color:var(--crimson-accent);transform:translateX(6px)}
@@ -325,7 +325,7 @@ html.laast{overflow:hidden}
   .kant--v span,.kant--h span{height:68px}
   .omslag__under{max-width:13em}
   .innhold{padding-inline:42px}
-  .rad a{grid-template-columns:2.35em 1fr auto}
+  .rad a{grid-template-columns:3.4em 1fr auto}
   .rad__nr{font-size:21px}
   .kapittel__fot{margin-top:68px}
 }
@@ -371,7 +371,7 @@ html.laast{overflow:hidden}
   .innhold__ramme .orn{width:24mm;height:24mm}
   .innhold__merke{font-size:8.5pt}
   .innhold__tittel{font-size:36pt;margin:1mm 0 6mm}
-  .rad a{padding:3.4mm 0 3.2mm;grid-template-columns:11mm 1fr auto}
+  .rad a{padding:3.4mm 0 3.2mm;grid-template-columns:16mm 1fr auto;column-gap:2mm}
   .rad__nr,.rad__side{font-size:14pt}
   .rad__tittel{font-size:15.5pt}
   .rad__av{font-size:10.5pt}
